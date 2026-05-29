@@ -1,7 +1,6 @@
 'use client';
 
 import { useSimulador } from '@/hooks/useSimulador';
-import { useTema } from '@/components/ThemeProvider';
 import PainelCustos from '@/components/PainelCustos';
 import PainelRota from '@/components/PainelRota';
 import PainelRegrasFiscais from '@/components/PainelRegrasFiscais';
@@ -10,43 +9,42 @@ import SeloConformidade from '@/components/SeloConformidade';
 
 export default function Home() {
   const { custos, setCustos, rota, setRota, regras, setRegras, resultados } = useSimulador();
-  const { tema, alternarTema } = useTema();
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Simulador de Frete</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Cálculo de frete com coeficientes ANTT e gross up de impostos
-          </p>
+    <div className="relative min-h-screen">
+      <div className="fixed inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
+      <div className="fixed inset-0 bg-gradient-to-b from-transparent via-transparent to-hr-orange-500/[0.02] pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <div className="backdrop-blur-sm">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">
+              Simulador de Frete
+            </h1>
+            <p className="text-sm text-slate-500 mt-0.5">
+              Cálculo de frete com coeficientes ANTT e gross up de impostos
+            </p>
+          </div>
         </div>
-        <button
-          onClick={alternarTema}
-          className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 
-                     hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors text-sm font-medium"
-          aria-label="Alternar tema"
-        >
-          {tema === 'dark' ? '☀️ Claro' : '🌙 Escuro'}
-        </button>
-      </header>
 
-      <SeloConformidade
-        emConformidade={resultados.emConformidade}
-        precoSemPedagio={resultados.precoSemPedagio}
-        pisoANTT={resultados.pisoANTT}
-      />
+        <SeloConformidade
+          emConformidade={resultados.emConformidade}
+          precoSemPedagio={resultados.precoSemPedagio}
+          pisoANTT={resultados.pisoANTT}
+        />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-6">
-          <PainelCustos custos={custos} onChange={setCustos} />
-          <PainelRota rota={rota} onChange={setRota} />
-          <PainelRegrasFiscais regras={regras} onChange={setRegras} />
-        </div>
-        <div className="space-y-6">
-          <PainelResultado resultados={resultados} />
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div className="space-y-5">
+            <PainelCustos custos={custos} onChange={setCustos} />
+            <PainelRota rota={rota} onChange={setRota} />
+            <PainelRegrasFiscais regras={regras} onChange={setRegras} />
+          </div>
+          <div className="space-y-5">
+            <div className="xl:sticky xl:top-24">
+              <PainelResultado resultados={resultados} />
+            </div>
+          </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
