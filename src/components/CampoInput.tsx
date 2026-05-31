@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 interface CampoInputProps {
   label: string;
@@ -23,7 +26,7 @@ export default function CampoInput({
   observacao,
   prefixo,
 }: CampoInputProps) {
-  const [texto, setTexto] = useState(() => valor === 0 ? '' : String(valor));
+  const [texto, setTexto] = useState(() => (valor === 0 ? '' : String(valor)));
 
   useEffect(() => {
     const parsed = parseFloat(texto);
@@ -39,30 +42,37 @@ export default function CampoInput({
   }
 
   return (
-    <div className={`space-y-1 ${destacado ? 'p-3.5 rounded-lg border border-hr-orange-500/20 bg-hr-orange-500/[0.03]' : ''}`}>
-      <label className="block text-xs font-medium text-slate-500 tracking-wide uppercase">
+    <div
+      className={cn(
+        'space-y-1.5',
+        destacado &&
+          'p-3 rounded-lg border border-primary/20 bg-primary/[0.03]',
+      )}
+    >
+      <Label className="text-xs font-medium text-muted-foreground tracking-wide uppercase">
         {label}
-        {observacao && <span className="ml-1.5 text-[10px] text-slate-400 font-normal normal-case">({observacao})</span>}
-      </label>
-      <div className="relative group">
+        {observacao && (
+          <span className="ml-1.5 text-[10px] text-muted-foreground/60 font-normal normal-case">
+            ({observacao})
+          </span>
+        )}
+      </Label>
+      <div className="relative">
         {prefixo && (
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400 pointer-events-none font-mono select-none">
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none font-mono select-none z-10">
             {prefixo}
           </span>
         )}
-        <input
+        <Input
           type="number"
           value={texto}
           onChange={(e) => handleChange(e.target.value)}
           step={step}
           min={min}
-          className={`w-full py-2.5 rounded-xl bg-white/80 border border-slate-200/80 text-slate-700 placeholder-slate-400
-                     shadow-[inset_0_1px_2px_-1px_rgba(0,0,0,0.05)]
-                     focus:outline-none focus:border-hr-orange-500/60 focus:shadow-[0_0_0_3px_rgba(244,113,22,0.08),inset_0_1px_2px_-1px_rgba(0,0,0,0.05)]
-                     hover:border-slate-300/80 transition-all duration-200
-                     [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none
-                     [&::-webkit-inner-spin-button]:appearance-none
-                     ${prefixo ? 'pl-8' : 'px-3'} pr-3`}
+          className={cn(
+            'h-9 text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
+            prefixo && 'pl-9',
+          )}
         />
       </div>
     </div>
